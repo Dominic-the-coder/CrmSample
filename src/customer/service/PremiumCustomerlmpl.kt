@@ -3,22 +3,18 @@ package com.example.crm.app.customer.service
 import com.example.crm.customer.model.Customer
 import com.example.crm.customer.repository.ICustomerRepository
 import com.example.crm.customer.service.CustomerService
+import com.example.crm.customer.service.CustomerServiceImpl
 
-class PremiumCustomerlmpl(private val customerRepository: ICustomerRepository) : CustomerService {
+open class PremiumCustomerlmpl(private val customerRepository: ICustomerRepository) : CustomerServiceImpl(customerRepository) {
     override fun createCustomer(customer: Customer): Customer {
-        validateCustomer(customer)
-//        if (!customer.isPremium) {
-//            throw IllegalArgumentException("Only premium customer is allowed")
-//        }
-        return customerRepository.create(customer)
+        return super.createCustomer(customer)
     }
 
     override fun updateCustomer(customer: Customer): Customer {
-        validateCustomer(customer)
         if (!customer.isPremium) {
             throw IllegalArgumentException("Only premium customer is allowed")
         }
-        return customerRepository.update(customer)
+        return super.updateCustomer(customer)
     }
 
     override fun findCustomerById(id: String): Customer? {
@@ -31,15 +27,15 @@ class PremiumCustomerlmpl(private val customerRepository: ICustomerRepository) :
         if (!customer.isPremium) {
             throw IllegalArgumentException("Only premium customer is allowed")
         }
-        return customerRepository.findById(id)
+        return super.findCustomerById(id)
     }
 
     override fun listCustomers(): List<Customer> {
-        return customerRepository.findAll()
+        return super.listCustomers()
     }
 
     override fun listActiveCustomers(): List<Customer> {
-        return customerRepository.listActiveCustomers()
+        return super.listActiveCustomers()
     }
 
     private fun validateCustomer(customer: Customer) {
